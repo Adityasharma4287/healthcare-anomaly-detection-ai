@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediSense AI — Login</title>
+  <meta name="description" content="Secure login to MediSense AI Healthcare Anomaly Detection System"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #070b11;
+      --bg2:     #0d1420;
+      --bg3:     #111827;
+      --border:  rgba(255,255,255,0.07);
+      --border2: rgba(0,212,255,0.3);
+      --text:    #e2e8f0;
+      --muted:   #64748b;
+      --accent:  #00d4ff;
+      --accent2: #7c3aed;
+      --high:    #ff4757;
+      --low:     #2ed573;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0,212,255,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(124,58,237,0.07) 0%, transparent 60%);
+    }
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Floating particles */
+    .particles { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%   { opacity: 0; transform: translateY(0) scale(1); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-100vh) scale(0.5); }
+    }
+
+    .container {
+      position: relative; z-index: 10;
+      width: 100%; max-width: 440px;
+      padding: 20px;
+    }
+
+    /* Logo / branding */
+    .brand {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .brand-logo {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px;
+      box-shadow: 0 0 40px rgba(0,212,255,0.25), 0 8px 30px rgba(0,0,0,0.4);
+      animation: logo-pulse 3s ease-in-out infinite;
+    }
+    @keyframes logo-pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(0,212,255,0.25), 0 8px 30px rgba(0,0,0,0.4); }
+      50%       { box-shadow: 0 0 60px rgba(0,212,255,0.45), 0 8px 30px rgba(0,0,0,0.4); }
+    }
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px; font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #fff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: rgba(13,20,32,0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px; font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-size: 13px; color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-size: 12px; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px; opacity: 0.5;
+      pointer-events: none;
+    }
+    input[type=text], input[type=password] {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 14px 13px 42px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type=text]:focus, input[type=password]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+    }
+    input::placeholder { color: var(--muted); }
+
+    .password-toggle {
+      position: absolute; right: 14px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      color: var(--muted); cursor: pointer;
+      font-size: 16px; padding: 0;
+      transition: color 0.2s;
+    }
+    .password-toggle:hover { color: var(--accent); }
+
+    /* Role selector */
+    .role-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 8px; margin-bottom: 20px;
+    }
+    .role-btn {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--muted);
+    }
+    .role-btn:hover {
+      border-color: var(--border2);
+      color: var(--text);
+    }
+    .role-btn.active {
+      border-color: var(--accent);
+      background: rgba(0,212,255,0.08);
+      color: var(--accent);
+    }
+    .role-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+    .role-label { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; }
+
+    /* Options row */
+    .options-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .checkbox-wrap {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer; font-size: 13px; color: var(--muted);
+    }
+    .checkbox-wrap input { display: none; }
+    .checkbox-box {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg3);
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .checkbox-wrap input:checked + .checkbox-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .checkbox-wrap input:checked + .checkbox-box::after {
+      content: '✓'; font-size: 10px; font-weight: 700; color: #000;
+    }
+    .forgot-link {
+      font-size: 12px; color: var(--accent);
+      text-decoration: none; opacity: 0.8;
+    }
+    .forgot-link:hover { opacity: 1; }
+
+    /* Submit button */
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-size: 15px; font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.3px;
+    }
+    .btn-login::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); }
+    .btn-login:hover::before { opacity: 1; }
+    .btn-login:active { transform: translateY(0); }
+    .btn-login.loading { pointer-events: none; opacity: 0.7; }
+    .btn-login .spinner {
+      display: none; width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+    .btn-login.loading .btn-text { display: none; }
+    .btn-login.loading .spinner { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error message */
+    .error-msg {
+      display: none;
+      background: rgba(255,71,87,0.1);
+      border: 1px solid rgba(255,71,87,0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px; color: var(--high);
+      margin-bottom: 16px;
+      animation: shake 0.3s ease;
+    }
+    .error-msg.show { display: flex; align-items: center; gap: 8px; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Demo credentials hint */
+    .demo-hint {
+      margin-top: 24px;
+      background: rgba(0,212,255,0.04);
+      border: 1px solid rgba(0,212,255,0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .demo-hint-title {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--accent); margin-bottom: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .demo-cred {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .demo-cred:last-child { margin-bottom: 0; }
+    .demo-cred-label { font-size: 12px; color: var(--muted); }
+    .demo-cred-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px; color: var(--text);
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .demo-cred-value:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 11px; color: var(--muted);
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    /* Flash message */
+    .flash {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+    .flash.error {
+      display: block;
+      background: rgba(255,71,87,0.1);
+      border: 1px solid rgba(255,71,87,0.3);
+      color: var(--high);
+    }
+    .flash.success {
+      display: block;
+      background: rgba(46,213,115,0.1);
+      border: 1px solid rgba(46,213,115,0.3);
+      color: var(--low);
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <div class="brand">
+    <div class="brand-logo">&#x1FAC0;</div>
+    <div class="brand-name">MediSense AI</div>
+    <div class="brand-sub">Healthcare Anomaly Detection System v1.0</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Welcome back</div>
+    <div class="card-sub">Sign in to access the monitoring dashboard</div>
+
+    {% if error %}
+    <div class="flash error">&#9888; {{ error }}</div>
+    {% endif %}
+
+    <!-- Role selector -->
+    <div class="form-group">
+      <label>Access Role</label>
+      <div class="role-grid">
+        <div class="role-btn active" id="role-admin" onclick="selectRole('admin')">
+          <span class="role-icon">&#x1F6E1;</span>
+          <span class="role-label">Admin</span>
+        </div>
+        <div class="role-btn" id="role-doctor" onclick="selectRole('doctor')">
+          <span class="role-icon">&#x1F9D1;&#x200D;&#x2695;</span>
+          <span class="role-label">Doctor</span>
+        </div>
+        <div class="role-btn" id="role-nurse" onclick="selectRole('nurse')">
+          <span class="role-icon">&#x1F4CB;</span>
+          <span class="role-label">Nurse</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="login-form" method="POST" action="/login">
+      <input type="hidden" name="role" id="role-input" value="admin"/>
+
+      <!-- Error display -->
+      <div class="error-msg" id="error-msg">
+        <span>&#9888;</span>
+        <span id="error-text">Invalid credentials. Please try again.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <span class="input-icon">&#x1F464;</span>
+          <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">&#x1F512;</span>
+          <input type="password" id="password" name="password" placeholder="Enter password" autocomplete="current-password" required/>
+          <button type="button" class="password-toggle" onclick="togglePwd()" id="pwd-toggle">&#x1F441;</button>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-wrap">
+          <input type="checkbox" name="remember" id="remember"/>
+          <div class="checkbox-box"></div>
+          Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-login" id="btn-login">
+        <span class="btn-text">Sign In to Dashboard</span>
+        <div class="spinner"></div>
+      </button>
+    </form>
+  </div>
+
+  <div class="footer">
+    &copy; 2024 MediSense AI &bull; Secured Portal &bull; v1.0.0
+  </div>
+</div>
+
+<script>
+// ── Particles ──────────────────────────────────────────────────────────────────
+(function() {
+  const container = document.getElementById('particles');
+  const colors = ['#00d4ff','#7c3aed','#2ed573'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      bottom: ${-10}px;
+      animation-delay: ${Math.random()*20}s;
+      animation-duration: ${12 + Math.random()*16}s;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${1+Math.random()*2}px;
+      height: ${1+Math.random()*2}px;
+      opacity: 0;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ── Role selection ─────────────────────────────────────────────────────────────
+let currentRole = 'admin';
+function selectRole(role) {
+  currentRole = role;
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('role-' + role).classList.add('active');
+  document.getElementById('role-input').value = role;
+}
+
+// ── Password toggle ────────────────────────────────────────────────────────────
+function togglePwd() {
+  const inp = document.getElementById('password');
+  const btn = document.getElementById('pwd-toggle');
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.innerHTML = '&#x1F648;';
+  } else {
+    inp.type = 'password';
+    btn.innerHTML = '&#x1F441;';
+  }
+}
+
+// ── Auto-fill demo credentials ─────────────────────────────────────────────────
+function fillCred(user, pass) {
+  document.getElementById('username').value = user;
+  document.getElementById('password').value = pass;
+  document.getElementById('username').focus();
+}
+
+// ── Form submission with loading state ─────────────────────────────────────────
+document.getElementById('login-form').addEventListener('submit', function(e) {
+  const btn = document.getElementById('btn-login');
+  btn.classList.add('loading');
+});
+
+// ── Keyboard shortcut: Enter to submit ────────────────────────────────────────
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    document.getElementById('login-form').requestSubmit();
+  }
+});
+</script>
+</body>
+</html>

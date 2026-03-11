@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+env/
+.env
+.venv
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+/database-data/
+
+# Machine Learning models & data (Optional, if you don't track them)
+# *.h5
+# *.pkl
+# *.joblib
